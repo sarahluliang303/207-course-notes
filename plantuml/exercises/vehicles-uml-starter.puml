@@ -22,14 +22,12 @@ interface Chargeable {
   + charge() : void
 }
 abstract class Vehicle {
-  + speed : int
+  # speed : int
   + accelerate() : void
-  + {abstract} getWheelCount() : int
 }
 
 class Car {
   - numDoors : int
-  + getWheelCount() : int
 }
 
 class ElectricCar {

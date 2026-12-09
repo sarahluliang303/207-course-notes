@@ -20,15 +20,11 @@ hide empty members
 ' (Putting the parent/interface on the LEFT of the arrow keeps it on top, which
 '  is the convention used in these notes.)
 
-'abstract class Item {
-'  - title : String
-'  - catalogueNumber : String
-'  + getTitle() : String
-'  + getCatalogueNumber() : String
-'}
-
-interface Borrowable {
-  + getLoanPeriodDays() : int
+abstract class Item {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
 }
 
 class Book {
@@ -46,12 +42,13 @@ class DVD {
 ' TODO: reference-only items cannot be borrowed at all. Decide how to say that
 '       in the diagram: a subclass, or an interface (e.g. "Borrowable") that
 '       only some items realize?
-
 class ReferenceItem
+
+
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
 abstract class Person {
-  - name : String
+  # name : String
   + getName() : String
 }
 
@@ -62,7 +59,6 @@ class Member {
 class Librarian {
   - employeeId : String
 }
-
 ' TODO: add whatever represents a hold, and connect it to the classes that need
 '       to know about it.
 class Hold {
@@ -76,6 +72,5 @@ Item <|-- ReferenceItem
 Borrowable <|.. Book
 Borrowable <|.. DVD
 
-Person <|-- Member
-Person <|-- Librarian
+
 @enduml
