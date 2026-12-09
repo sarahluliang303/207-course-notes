@@ -21,8 +21,27 @@ hide empty members
 interface Chargeable {
   + charge() : void
 }
+abstract class Vehicle {
+  + speed : int
+  + accelerate() : void
+  + {abstract} getWheelCount() : int
+}
 
+class Car {
+  - numDoors : int
+  + getWheelCount() : int
+}
+
+class ElectricCar {
+  - batteryLevel : int
+  + charge() : void
+}
+
+Vehicle <|-- Car
+Car <|-- ElectricCar
+Chargeable <|.. ElectricCar
 ' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
+
 '       (with their fields and methods), then add the arrows between all four
 '       types.
 

@@ -27,6 +27,10 @@ hide empty members
 '  + getCatalogueNumber() : String
 '}
 
+interface Borrowable {
+  + getLoanPeriodDays() : int
+}
+
 class Book {
   - author : String
   + getLoanPeriodDays() : int
@@ -47,7 +51,7 @@ class ReferenceItem
 ' TODO: add Member and Librarian. What do they have in common? Add the common
 '       supertype if you think one is warranted.
 abstract class Person {
-  # name : String
+  - name : String
   + getName() : String
 }
 
